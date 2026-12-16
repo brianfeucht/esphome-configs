@@ -31,6 +31,8 @@ jobs:
             yaml-file: test-configs/garage-ratgdo.yaml
           - name: "HiFi-ESP32-S3 Test"
             yaml-file: test-configs/audio-hifi-esp32-s3.yaml
+          - name: "HiFi-ESP32-S3 MusicCast Link Test"
+            yaml-file: test-configs/audio-hifi-musiccast-link.yaml
           - name: "Louder-ESP32-S3-Plus Test"
             yaml-file: test-configs/audio-louder-plus-s3.yaml
           - name: "Propane Monitor Test"

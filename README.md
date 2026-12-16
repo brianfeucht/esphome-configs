@@ -25,6 +25,7 @@ packages:
 ```
 ├── devices/           # Complete device configs ready for ESPHome import
 ├── packages/          # Modular packages that can be mixed and matched
+├── components/        # External ESPHome components (musiccast_link)
 ├── docs/             # Documentation and setup guides
 └── .github/          # CI/CD workflows and automation
 ```

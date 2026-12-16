@@ -122,6 +122,13 @@ Sonocotta HiFi-ESP32-S3 as a Sendspin player.
 
 **Required substitutions:** `id_prefix`, `friendly_name` (must be a substitution; the sonocotta packages reference it)
 
+#### `audio/musiccast-link.yaml`
+Plays a Yamaha MusicCast receiver's Link stream (its HDMI or analog input) on the Sendspin player, through the same pipeline as Sendspin, so volume and announcement ducking apply. Adds the `musiccast_link` media source (`components/musiccast_link/`) and a Home Assistant action, `esphome.<device>_play_musiccast_link` with `master` (the Yamaha's IP) and `zone` (`main` or `zone2`). Stop with `media_player.media_stop`. Playing makes the Yamaha a Link group server with this speaker as its only client; stopping dissolves the group.
+
+**Dependencies:** Import after `audio/hifi-esp32-s3.yaml` (it extends `external_media_player`).
+
+**Optional substitutions:** `musiccast_link_components` (where to load the component; defaults to this repo's `main`)
+
 #### `audio/louder-plus-s3.yaml`
 Sonocotta Louder-ESP32-S3-Plus (TAS5825M) driving a passive 2-way speaker, as a Music Assistant media player. Set `tas58xx_analog_gain` to match the power supply.
 

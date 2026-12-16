@@ -1,0 +1,59 @@
+# Yamaha MusicCast Link receiver for a Sendspin player
+# ============================================================
+# Adds a "musiccast-link://" media source to the Sonocotta player
+# (external_media_player), so a Yamaha MusicCast receiver can stream its
+# HDMI or analog input to this speaker over Link. Network sources on the
+# Yamaha (Spotify, AirPlay, ...) are not distributed by Link.
+#
+# Play it from Home Assistant with the device's action:
+#   action: esphome.<device>_play_musiccast_link
+#   data: {master: 192.168.1.40, zone: main}     # zone: main or zone2
+# or from ESPHome:
+#   - media_player.play_media:
+#       id: external_media_player
+#       media_url: musiccast-link://192.168.1.40
+# Stop it like any other media (media_player.media_stop). Playing it makes
+# the Yamaha a Link group server with this speaker as its only client;
+# stopping dissolves the group.
+#
+# Requires: audio/hifi-esp32-s3.yaml (or another package defining a
+# speaker_source media player with id external_media_player).
+# Optional substitutions:
+#   musiccast_link_components  where to load the component from
+# ============================================================
+
+substitutions:
+  musiccast_link_components: github://brianfeucht/esphome-configs@main
+
+external_components:
+  - source: ${musiccast_link_components}
+    components: [musiccast_link]
+    refresh: 1d
+
+media_source:
+  - platform: musiccast_link
+    id: musiccast_link_source
+    # The 128-character MusicCast Link secret from Yamaha's network-module
+    # firmware (SHA-256 54c69c0d...563ca365).
+    secret: "eMvUjuGy7QhJxwCl1Pf8dzZVD40LsvJdWen8wAe9wzHio3Wuy0KZCZiVZMIE8hlC0TRWH8PTJ4p4baVsx7QZG88u8lUfbLfofAFHgt1GeWSVJD77FFRZNfAmFTZFYKzS"
+    task_stack_in_psram: ${task_stack_in_psram}
+
+media_player:
+  - id: !extend external_media_player
+    media_pipeline:
+      sources:  # appended to the player's existing sources
+        - musiccast_link_source
+
+api:
+  actions:
+    - action: play_musiccast_link
+      variables:
+        master: string
+        zone: string
+      then:
+        - media_player.play_media:
+            id: external_media_player
+            media_url: !lambda |-
+              std::string uri = "musiccast-link://" + master;
+              if (!zone.empty()) uri += "/" + zone;
+              return uri;
